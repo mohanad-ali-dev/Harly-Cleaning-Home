@@ -74,7 +74,7 @@ h2{font-size:clamp(38px,4.5vw,57px);line-height:1.08;margin:0;color:var(--ink)}
 .service-card{background:#fff;border:1px solid #e9edf0;transition:transform .25s,box-shadow .25s}
 .service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
 .service-image{height:220px;position:relative;overflow:hidden;background:#e8edf1}
-.service-image img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.service-image img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s}
 .service-card:hover .service-image img{transform:scale(1.04)}
 .service-index{position:absolute;left:15px;top:15px;width:31px;height:31px;border-radius:50%;background:rgba(16,43,78,.88);color:#fff;display:grid;place-items:center;font-size:9px}
 .service-content{padding:24px 20px 22px;display:flex;justify-content:space-between;gap:10px;min-height:190px}
@@ -157,6 +157,7 @@ h2{font-size:clamp(38px,4.5vw,57px);line-height:1.08;margin:0;color:var(--ink)}
 #form-status.ok{background:#e9f3ec;color:#245b38}
 #form-status.bad{background:#fff0ed;color:#8c3425}
 .field-error{font-size:10px;color:#b33a2d;font-weight:500}
+.form-whatsapp-link{display:inline-block;margin-top:8px;color:#176b4b;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .invalid{border-color:#b33a2d!important}
 .footer{background:#0b203a;color:#fff;padding:65px 0 24px}
 .footer-main{display:grid;grid-template-columns:1.3fr .8fr 1fr .9fr;gap:50px;padding-bottom:55px}
@@ -225,9 +226,7 @@ h2{font-size:clamp(38px,4.5vw,57px);line-height:1.08;margin:0;color:var(--ink)}
  .section-heading h2,h2{letter-spacing:-1.8px}
  .service-grid{grid-template-columns:1fr;gap:15px}
  .service-card{display:grid;grid-template-columns:42% 1fr}
- .service-image{height:100%;min-height:205px}
- .service-card:last-child .service-image{height:auto;min-height:205px}
- .service-card:last-child .service-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:47% center}
+ .service-image{height:auto;min-height:205px}
  .service-content{padding:18px 14px;min-height:205px}
  .service-content h3{font-size:18px}
  .service-content p:not(.service-kicker){font-size:10px}
