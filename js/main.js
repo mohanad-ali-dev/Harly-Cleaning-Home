@@ -175,8 +175,8 @@
     }
 
     check(fields.name, fields.name.value.trim().length > 1, "Please enter your full name.");
-    check(fields.email, /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(fields.email.value.trim()), "Please enter a valid email address.");
-    check(fields.phone, fields.phone.value.replace(/\\D/g, "").length >= 7, "Please enter a valid phone number.");
+    check(fields.email, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(fields.email.value.trim()), "Please enter a valid email address.");
+    check(fields.phone, fields.phone.value.replace(/\D/g, "").length >= 7, "Please enter a valid phone number.");
     check(fields.service, fields.service.value !== "", "Please choose a cleaning service.");
 
     if (!valid) {
@@ -184,8 +184,8 @@
       return;
     }
 
-    var whatsappNumber = (config.whatsappNumber || "").replace(/\\D/g, "");
-    if (!/^\\d{7,15}$/.test(whatsappNumber)) {
+    var whatsappNumber = (config.whatsappNumber || "").replace(/\D/g, "");
+    if (!/^\d{7,15}$/.test(whatsappNumber)) {
       showStatus("WhatsApp contact is temporarily unavailable. Please use the contact details in the footer.", "bad");
       return;
     }
@@ -206,7 +206,7 @@
       if (value) lines.push(labels[key] + ": " + value);
     });
     lines.push("", "Please let me know the next steps. Thank you.");
-    var whatsappUrl = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(lines.join("\\n"));
+    var whatsappUrl = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(lines.join("\n"));
 
     var link = document.createElement("a");
     link.href = whatsappUrl;
