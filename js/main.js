@@ -10,12 +10,6 @@
       !/^(YOUR_|ADD_|REPLACE_)/i.test(value.trim());
   }
 
-  function validEndpoint(value) {
-    return typeof value === "string" &&
-      /^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/i.test(value.trim()) &&
-      !/(YOUR|FORM_?ID|EXAMPLE|PLACEHOLDER)/i.test(value);
-  }
-
   document.querySelectorAll("[data-service-area]").forEach(function (node) {
     if (configured(config.serviceArea)) node.textContent = config.serviceArea;
   });
