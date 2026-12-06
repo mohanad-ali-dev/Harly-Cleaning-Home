@@ -41,6 +41,21 @@
   }
   if (contact) contact.innerHTML = contactMarkup;
 
+  // Owner-provided social profiles.
+  var socialContainer = document.getElementById("social-links");
+  if (socialContainer && config.socialLinks && typeof config.socialLinks === "object") {
+    Object.keys(config.socialLinks).forEach(function (platform) {
+      var url = config.socialLinks[platform];
+      if (typeof url !== "string" || !/^https:\/\//i.test(url)) return;
+      var link = document.createElement("a");
+      link.href = url;
+      link.textContent = platform;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      socialContainer.appendChild(link);
+    });
+  }
+
   // Mobile navigation.
   var menuButton = document.querySelector(".menu-toggle");
   var nav = document.getElementById("primary-nav");
