@@ -1,5 +1,7 @@
 # Harly Cleaning Home
 
+**Live website:** https://mohanad-ali-dev.github.io/Harly-Cleaning-Home/
+
 A premium-style, responsive landing page for **Harly Cleaning Home**, a fictional residential cleaning brand serving Austin, Texas, USA. Built with semantic HTML, CSS and vanilla JavaScript for static hosting on GitHub Pages.
 
 ## Features
@@ -37,12 +39,13 @@ Then visit `http://localhost:8000`.
 
 ## Deployment
 
-The repository includes a GitHub Actions workflow at `.github/workflows/deploy-pages.yml`. After this workflow is merged into `main`, GitHub Actions will configure GitHub Pages and deploy the static site whenever changes are pushed to `main`.
+The site is published on **GitHub Pages** at:
 
-To check deployment:
-1. Open the repository's **Actions** tab and wait for **Deploy to GitHub Pages** to complete successfully.
-2. Open **Settings → Pages** to find the published site URL.
-3. Test the published URL on desktop and mobile, including the WhatsApp form handoff.
+https://mohanad-ali-dev.github.io/Harly-Cleaning-Home/
+
+The repository includes a GitHub Actions workflow at `.github/workflows/deploy-pages.yml`. It validates the JavaScript and required assets, then deploys the static site when changes are pushed to `main`. GitHub Pages uses **GitHub Actions** as its deployment source.
+
+To check a deployment, open the repository's **Actions** tab and confirm that the **Validate and Deploy GitHub Pages** workflow completed successfully.
 
 No build command or environment secrets are required.
 
