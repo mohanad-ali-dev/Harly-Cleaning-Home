@@ -1,23 +1,29 @@
-# V4 QA Status
+# Release QA Status
 
-## Static checks completed
-- JavaScript syntax: PASS (`node --check` for `js/main.js` and `js/config.js`).
-- HTML ID uniqueness: PASS.
-- Local CSS, JavaScript, favicon and WebP references: PASS.
-- Five local WebP files: PASS (RIFF/WEBP signatures and image decoding verified).
-- Service cards: four approved services retained.
-- Formspree placeholder guard and optional contact configuration are present in source.
+## Source review
 
-## Browser verification limitation
-A Playwright run was attempted with the available system Chromium, but browser navigation was blocked by the execution environment (`ERR_BLOCKED_BY_ADMINISTRATOR`) for both local-file and local-server URLs. Therefore no browser interaction, screenshot, viewport-overflow, or visual rendering test is claimed for V4.
+- Quote form uses client-side validation and prepares a WhatsApp message for the owner-provided number.
+- The visitor must review and explicitly send the message in WhatsApp; the page does not claim that a request was received automatically.
+- Formspree integration and its placeholder endpoint have been removed.
+- Owner-provided phone, email, WhatsApp and social links are configured in `js/config.js`.
+- Service-card images are absolutely positioned within their clipped image frames so they fill the frame consistently; the previous last-card-only sizing override has been removed.
+- The project remains a static HTML/CSS/JavaScript site with no backend or build step.
+- GitHub Pages deployment workflow is included.
 
-## External configuration
-- Formspree uses a placeholder endpoint. Real email delivery is NOT verified.
-- Phone, email and WhatsApp remain placeholders and their actions stay hidden.
-- Google Fonts are loaded remotely with system fallbacks.
+## Validation still required
 
-## Before production use
-1. Review the visual design in a normal browser.
-2. Test mobile and desktop layouts on the target device.
-3. Configure a real Formspree endpoint and confirm receipt of a real test email.
-4. Replace contact placeholders only with authorized details.
+The repository source was reviewed, but an actual browser session and a real WhatsApp handoff have not been executed from this environment. Do not describe those runtime checks as passed.
+
+Before announcing the public site:
+1. Confirm the GitHub Actions Pages deployment completes successfully.
+2. Open the published URL on a desktop browser and a mobile browser.
+3. Submit a test form using non-sensitive test data and confirm WhatsApp opens with all entered fields correctly encoded.
+4. Confirm the last service image fills its card without a visible gap or white strip at mobile widths.
+5. Test the phone, email, WhatsApp and social links.
+
+## Known behavior and limitations
+
+- WhatsApp must be installed or accessible in the visitor's browser; the visitor must tap Send to transmit the request.
+- The website cannot confirm delivery or read WhatsApp replies.
+- Google Fonts are loaded remotely with local system fallbacks.
+- This is a fictional portfolio demonstration, not evidence of a registered cleaning company or real service availability.
