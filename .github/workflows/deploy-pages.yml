@@ -1,0 +1,72 @@
+name: Validate and Deploy GitHub Pages
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check js/config.js
+          node --check js/main.js
+
+      - name: Check required static assets
+        run: |
+          test -f index.html
+          test -f css/styles.css
+          test -f js/config.js
+          test -f js/main.js
+          test -f assets/images/favicon.svg
+          test -f assets/images/hero-clean-home.webp
+          test -f assets/images/regular-home-cleaning.webp
+          test -f assets/images/deep-cleaning.webp
+          test -f assets/images/move-in-move-out-cleaning.webp
+          test -f assets/images/one-time-cleaning.webp
+
+  deploy:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: validate
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload static site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy site
+        id: deployment
+        uses: actions/deploy-pages@v4

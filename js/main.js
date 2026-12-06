@@ -10,12 +10,6 @@
       !/^(YOUR_|ADD_|REPLACE_)/i.test(value.trim());
   }
 
-  function validEndpoint(value) {
-    return typeof value === "string" &&
-      /^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/i.test(value.trim()) &&
-      !/(YOUR|FORM_?ID|EXAMPLE|PLACEHOLDER)/i.test(value);
-  }
-
   document.querySelectorAll("[data-service-area]").forEach(function (node) {
     if (configured(config.serviceArea)) node.textContent = config.serviceArea;
   });
@@ -137,8 +131,7 @@
     });
   });
 
-  // Form validation and genuine Formspree submission.
-  var busy = false;
+  // Validate the quote request and prepare it in WhatsApp.
   function showStatus(message, kind) {
     status.className = kind || "";
     status.textContent = message;
@@ -161,7 +154,6 @@
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    if (busy) return;
     clearErrors();
     showStatus("", "");
     var fields = form.elements;
@@ -186,34 +178,39 @@
       return;
     }
 
-    if (!validEndpoint(config.formspreeEndpoint)) {
-      showStatus("The quote form is not configured yet. Please try again later or use an available contact option.", "bad");
+    var whatsappNumber = (config.whatsappNumber || "").replace(/\D/g, "");
+    if (!/^\d{7,15}$/.test(whatsappNumber)) {
+      showStatus("WhatsApp contact is temporarily unavailable. Please use the contact details in the footer.", "bad");
       return;
     }
 
-    busy = true;
-    var submit = form.querySelector('[type="submit"]');
-    submit.disabled = true;
-    submit.innerHTML = 'Sending request <span aria-hidden="true">…</span>';
-    showStatus("Sending your request…", "");
+    var labels = {
+      name: "Name",
+      email: "Email",
+      phone: "Phone",
+      service: "Cleaning service",
+      property_type: "Property type",
+      preferred_date: "Preferred date",
+      contact_method: "Preferred contact method",
+      details: "Additional details"
+    };
+    var lines = ["Hello Harly Cleaning Home, I'd like to request a quote.", ""];
+    Object.keys(labels).forEach(function (key) {
+      var value = fields[key].value.trim();
+      if (value) lines.push(labels[key] + ": " + value);
+    });
+    lines.push("", "Please let me know the next steps. Thank you.");
+    var whatsappUrl = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(lines.join("\n"));
 
-    fetch(config.formspreeEndpoint.trim(), {
-      method: "POST",
-      body: new FormData(form),
-      headers: { Accept: "application/json" }
-    })
-      .then(function (response) {
-        if (!response.ok) throw new Error("Form submission failed: " + response.status);
-        form.reset();
-        showStatus("Thank you. Your quote request has been received.", "ok");
-      })
-      .catch(function () {
-        showStatus("We couldn't send your request. Your details are still here; please try again.", "bad");
-      })
-      .finally(function () {
-        busy = false;
-        submit.disabled = false;
-        submit.innerHTML = 'Send my request <span aria-hidden="true">↗</span>';
-      });
+    var link = document.createElement("a");
+    link.href = whatsappUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "form-whatsapp-link";
+    link.textContent = "Open WhatsApp and send your request";
+    status.className = "ok";
+    status.replaceChildren(document.createTextNode("Your request is ready. WhatsApp will open with the details filled in. Review the message and tap Send to submit it. "), link);
+    link.focus();
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   });
 })();

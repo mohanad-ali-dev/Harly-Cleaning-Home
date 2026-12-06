@@ -1,6 +1,5 @@
-// Central project configuration. Contact details are supplied by the portfolio owner.
+// Public contact details supplied by the project owner.
 window.HARLY_CONFIG = {
-  formspreeEndpoint: "https://formspree.io/f/YOUR_FORM_ID",
   companyEmail: "mohanad.ali.adam123@gmail.com",
   displayPhone: "+249933087778",
   whatsappNumber: "249933087778",
